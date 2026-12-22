@@ -1,0 +1,41 @@
+[
+  {
+    "frame_number": 1,
+    "timestamp": "0.000000",
+    "source_ip": "127.0.0.1",
+    "source_port": 54312,
+    "destination_ip": "127.0.0.1",
+    "destination_port": 8000,
+    "protocol": "TCP",
+    "display_filter": "tcp.port == 8000",
+    "packet_summary": "54312 -> 8000 [SYN] Seq=0 Win=65495 Len=0",
+    "observation": "Client initiated TCP three-way handshake to local WebGuard Lab server on port 8000.",
+    "wsl_note": "Captured on loopback interface (lo) inside Ubuntu WSL."
+  },
+  {
+    "frame_number": 4,
+    "timestamp": "0.001420",
+    "source_ip": "127.0.0.1",
+    "source_port": 54312,
+    "destination_ip": "127.0.0.1",
+    "destination_port": 8000,
+    "protocol": "HTTP",
+    "display_filter": "tcp.port == 8000",
+    "packet_summary": "GET / HTTP/1.1",
+    "observation": "Plaintext HTTP request observed with no TLS encryption (expected for local lab http.server, not recommended for production).",
+    "wsl_note": "Sanitized local lab packet summary."
+  },
+  {
+    "frame_number": 6,
+    "timestamp": "0.002890",
+    "source_ip": "127.0.0.1",
+    "source_port": 8000,
+    "destination_ip": "127.0.0.1",
+    "destination_port": 54312,
+    "protocol": "HTTP",
+    "display_filter": "tcp.port == 8000",
+    "packet_summary": "HTTP/1.0 200 OK (text/html)",
+    "observation": "Server returned HTML content along with a verbose Server header (SimpleHTTP/0.6 Python/3.12.3) and no security response headers.",
+    "wsl_note": "Review item: avoid exposing exact runtime versions outside isolated labs."
+  }
+]
